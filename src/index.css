@@ -1,0 +1,263 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
+
+  color-scheme: dark;
+  color: #f8fafc;
+  background-color: #0f172a;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e0536 0%, #090d16 100%);
+}
+
+.board {
+  width: fit-content;
+  margin: 40px auto;
+  text-align: center;
+}
+
+.board h1 {
+  color: #f8fafc;
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 20px;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* :not(.square) evita que este estilo aplaste las casillas del tablero */
+.board button:not(.square) {
+  padding: 10px 20px;
+  margin: 25px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #f8fafc;
+  min-width: 140px;
+  border-radius: 12px;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.board button:not(.square):hover {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #090d16;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(56, 189, 248, 0.35);
+}
+
+.board button:not(.square):active {
+  transform: translateY(0);
+}
+
+.mode-selector {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.board .mode-selector button {
+  margin: 0;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  min-width: auto;
+}
+
+.board .mode-selector button.active-mode {
+  background: #38bdf8;
+  border-color: #38bdf8;
+  color: #090d16;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.scoreboard {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.score-box {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 8px 16px;
+  min-width: 85px;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.score-box span {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.board .game {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.square {
+  width: 100px;
+  height: 100px;
+  background: rgba(30, 41, 59, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 48px;
+  font-weight: 800;
+  line-height: 1;
+  padding: 0;
+  margin: 0;
+  user-select: none;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.board .game .square:hover:not(:disabled) {
+  background: rgba(51, 65, 85, 0.9);
+  border-color: rgba(56, 189, 248, 0.6);
+  transform: scale(1.03);
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.2);
+}
+
+.board .game .square:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.board .game .square:disabled {
+  cursor: default;
+}
+
+.board .game .square:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+/* Colores diferenciados para × y o */
+.square.is-x {
+  color: #38bdf8;
+  text-shadow: 0 0 16px rgba(56, 189, 248, 0.45);
+}
+
+.square.is-o {
+  color: #f472b6;
+  text-shadow: 0 0 16px rgba(244, 114, 182, 0.45);
+}
+
+.turn {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 0;
+  width: fit-content;
+  padding: 8px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+}
+
+.turn .square,
+.winner .square {
+  width: 64px;
+  height: 64px;
+  font-size: 32px;
+  pointer-events: none;
+  border-color: transparent;
+  background: transparent;
+}
+
+.turn .square.is-selected {
+  color: #090d16;
+  background: #38bdf8;
+  text-shadow: none;
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+  transform: scale(1.05);
+}
+
+.square.is-winner {
+  background: rgba(16, 185, 129, 0.25);
+  border-color: #10b981;
+  color: #34d399;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.55);
+  transform: scale(1.05);
+}
+
+.winner {
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  background-color: rgba(9, 13, 22, 0.75);
+  backdrop-filter: blur(8px);
+  z-index: 10;
+}
+
+.winner .text {
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  min-height: 300px;
+  width: 320px;
+  padding: 28px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(56, 189, 248, 0.15);
+}
+
+.winner .text h2 {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #f8fafc;
+}
+
+.winner .win {
+  margin: 0 auto;
+  width: fit-content;
+  padding: 12px;
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  border-radius: 16px;
+  display: flex;
+  gap: 15px;
+}
