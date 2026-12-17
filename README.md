@@ -2,6 +2,10 @@
 
 Aplicación web del clásico juego del gato construida con React y Vite, enfocada en una interfaz limpia en modo oscuro, accesibilidad con teclado y persistencia de marcador en el navegador.
 
+
+## Demo en vivo
+Puedes probar el juego aquí: [Jugar en Vercel](https://juego-del-gato-one.vercel.app/)
+
 ## Características
 
 - **Modos de juego:** Modo 1 jugador contra una IA basada en reglas de prioridad (buscar victoria, bloquear jugada ganadora del rival, tomar centro o elegir casilla disponible) y modo 2 jugadores en el mismo equipo.
